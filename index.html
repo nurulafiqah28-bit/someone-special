@@ -43,16 +43,14 @@ button {
     animation: floatUp 3.5s linear forwards;
     pointer-events: none;
 }
-
-/* Message */
 .message {
     position: absolute;
     font-size: 16px;
     text-align: center;
     animation: fadeUp 3.5s ease forwards;
     pointer-events: none;
+    white-space: nowrap; /* penting supaya tak jadi banyak line */
 }
-
 /* Animations */
 @keyframes floatUp {
     0% { transform: translateY(0); opacity: 1; }
@@ -86,13 +84,9 @@ button {
 const messages = [
     "I love you Faris Mikail 💖"
 ];
-
-// Trigger (center or tap location)
 function triggerLove(x = window.innerWidth/2, y = window.innerHeight/2) {
-    for (let i = 0; i < 15; i++) {
-        createHeart(x, y);
-        createMessage(x, y);
-    }
+    createHeart(x, y);
+    createMessage(x, y);
 }
 
 // Heart
